@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>메모 | 업무 노트</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="메모 홈">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>MEMO<span class="brand-period">.</span></span>
+      </a>
+      <span class="topbar-note">PERSONAL WORKSPACE</span>
+    </header>
+
+    <main class="main-content">
+      <section class="page-heading" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">MY WORKSPACE <span></span> NOTES</p>
+          <h1 id="page-title">메모</h1>
+          <p class="page-description">생각과 업무 기록을 한곳에서 관리하세요.</p>
+        </div>
+        <button class="button button-primary" id="newMemoButton" type="button">
+          <span class="plus-icon" aria-hidden="true">＋</span> 새 메모
+        </button>
+      </section>
+
+      <section class="workspace" aria-label="메모 목록">
+        <div class="list-toolbar">
+          <div class="list-heading">
+            <h2>전체 메모</h2>
+            <span class="count-badge" id="memoCount">0</span>
+          </div>
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+            <input id="searchInput" type="search" placeholder="메모 검색" autocomplete="off" aria-label="메모 검색">
+            <kbd>/</kbd>
+          </label>
+        </div>
+
+        <div class="memo-list" id="memoList" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon" aria-hidden="true"><span></span><span></span><span></span></div>
+          <h3 id="emptyTitle">아직 메모가 없습니다</h3>
+          <p id="emptyMessage">첫 메모를 작성해 아이디어를 기록해 보세요.</p>
+          <button class="button button-secondary" id="emptyCreateButton" type="button">첫 메모 작성 <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><span>MEMO WORKSPACE</span><span>내 메모는 이 브라우저에 안전하게 저장됩니다.</span></footer>
+  </div>
+
+  <dialog class="memo-dialog" id="memoDialog" aria-labelledby="dialogTitle">
+    <form id="memoForm" method="dialog">
+      <div class="dialog-header">
+        <div><p class="eyebrow">NOTE EDITOR</p><h2 id="dialogTitle">새 메모</h2></div>
+        <button class="icon-button close-button" id="closeDialogButton" type="button" aria-label="닫기">×</button>
+      </div>
+      <label class="field-label" for="memoTitle">제목</label>
+      <input class="text-input" id="memoTitle" name="title" type="text" maxlength="100" placeholder="메모 제목" required>
+      <label class="field-label content-label" for="memoContent">내용</label>
+      <textarea class="text-input content-input" id="memoContent" name="content" placeholder="기록할 내용을 입력하세요." required></textarea>
+      <div class="dialog-footer">
+        <button class="button button-quiet" id="cancelButton" type="button">취소</button>
+        <button class="button button-primary" id="saveButton" type="submit">메모 저장</button>
+      </div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
